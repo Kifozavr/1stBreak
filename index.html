@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ундецимбер — 1st Break Radio</title>
+<meta name="description" content="Месяц новой музыки, которого нет в календаре. Слушай радио 1st Break, зови друзей — когда нас станет тысяча, начнётся Ундецимбер.">
+<meta name="theme-color" content="#0E1020">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1st Break Radio">
+<meta property="og:title" content="Ундецимбер — месяц новой музыки">
+<meta property="og:description" content="Он начнётся тогда, когда ты этого захочешь. Слушай радио, зови друзей, запусти Ундецимбер.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --ground:#0E1020;
+    --ground-2:#161A2B;
+    --surface:#1D2135;
+    --line:#2C3149;
+    --line-soft:#212639;
+    --text:#EFEBE3;
+    --muted:#8C93AC;
+    --red:#F2543D;
+    --red-hot:#FF6A50;
+    --red-dim:#8C3325;
+    --blue:#7E9DD1;
+    --measure:62ch;
+    --ease:cubic-bezier(.2,.7,.3,1);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    background:var(--ground);color:var(--text);
+    font-family:"Literata",Georgia,"Times New Roman",serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;margin:0;overflow-x:hidden;
+  }
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* ============ loader ============ */
+  #loader{
+    position:fixed;inset:0;z-index:99;background:var(--ground);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    transition:opacity .6s var(--ease),visibility .6s;
+  }
+  #loader.gone{opacity:0;visibility:hidden;}
+  #loader .lg{height:26px;width:auto;aspect-ratio:460.3/72.53;fill:currentColor;color:var(--text);opacity:.9;}
+  .load-bar{width:min(220px,52vw);height:2px;background:var(--line);overflow:hidden;}
+  .load-bar i{display:block;height:100%;width:30%;background:var(--red);animation:sweep 1.1s var(--ease) infinite;}
+  @keyframes sweep{0%{transform:translateX(-110%);}100%{transform:translateX(360%);}}
+  .load-cap{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+    letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* ============ reveal ============ */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .rv.in{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none;}
+    .load-bar i{animation:none;width:100%;}
+  }
+
+  /* ============ type ============ */
+  h1{
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-weight:700;
+    font-size:clamp(50px,11.5vw,132px);line-height:.86;letter-spacing:-.045em;
+    margin:0;text-wrap:balance;
+  }
+  h2{
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-weight:500;
+    font-size:clamp(26px,4.4vw,42px);line-height:1.08;letter-spacing:-.025em;
+    margin:0;text-wrap:balance;
+  }
+  h3{font-family:"Unbounded","Trebuchet MS",sans-serif;font-weight:500;font-size:18px;line-height:1.25;margin:0;letter-spacing:-.01em;}
+  p{margin:0;max-width:var(--measure);}
+  strong{font-weight:600;color:#FFFAF2;}
+
+  .eyebrow{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--red);
+  }
+  .eyebrow.cold{color:var(--blue);}
+  .muted{color:var(--muted);}
+  .lede{font-size:clamp(19px,2.4vw,23px);line-height:1.45;max-width:30ch;}
+
+  section{padding:100px 0 0;}
+  .sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:34px;}
+
+  /* ============ masthead ============ */
+  .mast{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:24px 0 18px;
+  }
+  .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--text);}
+  .logo{display:block;fill:currentColor;width:auto;aspect-ratio:460.3/72.53;flex:none;}
+  .logo-sm{height:19px;}
+  .logo-lg{height:clamp(34px,7vw,74px);}
+  .rword{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:500;
+    letter-spacing:.34em;text-transform:uppercase;color:var(--muted);padding-top:3px;
+  }
+  .live{
+    display:inline-flex;align-items:center;gap:9px;color:var(--red);
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+    letter-spacing:.22em;text-transform:uppercase;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 2s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none;}}
+
+  /* ============ strip ============ */
+  .strip{display:flex;flex-direction:column;gap:10px;}
+  .strip-grid{display:grid;grid-template-columns:repeat(31,1fr);gap:3px;}
+  .sc{height:26px;border:1px solid var(--line);opacity:0;animation:pop .5s var(--ease) forwards;}
+  .sc.full{background:var(--red);border-color:var(--red);}
+  .sc.open{border-color:var(--red-dim);background:repeating-linear-gradient(135deg,rgba(242,84,61,.2) 0 2px,transparent 2px 5px);}
+  @keyframes pop{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
+  .strip-meta{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  @media (prefers-reduced-motion:reduce){.sc{animation:none;opacity:1;}}
+
+  /* ============ hero ============ */
+  .hero{padding:42px 0 0;display:flex;flex-direction:column;gap:30px;}
+  .hero h1 .sm{display:block;font-size:.26em;font-weight:300;letter-spacing:-.01em;color:var(--muted);margin-top:22px;line-height:1.3;}
+
+  .btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .chatstat{
+    display:flex;align-items:center;gap:18px;margin-left:12px;
+    padding:10px 18px;border:1px solid var(--line);background:var(--ground-2);
+  }
+  .cs{display:flex;align-items:baseline;gap:8px;}
+  .cs b{
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-size:21px;font-weight:500;
+    color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  }
+  .cs span{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  }
+  .cs.on b{color:var(--red);}
+  .cs-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 2s ease-in-out infinite;align-self:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-size:15px;font-weight:500;
+    letter-spacing:-.01em;text-decoration:none;
+    padding:16px 26px;border:1px solid var(--red);color:#0E1020;background:var(--red);
+    transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);
+  }
+  .btn:hover{background:var(--red-hot);border-color:var(--red-hot);transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(242,84,61,.7);}
+  .btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--line);box-shadow:none;}
+  .btn.ghost:hover{border-color:var(--text);background:rgba(255,255,255,.05);box-shadow:none;}
+
+  .eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:15px;}
+  .eq i{width:3px;background:currentColor;animation:bounce 1s ease-in-out infinite;}
+  .eq i:nth-child(1){height:60%;animation-delay:0s;}
+  .eq i:nth-child(2){height:100%;animation-delay:.15s;}
+  .eq i:nth-child(3){height:45%;animation-delay:.3s;}
+  .eq i:nth-child(4){height:80%;animation-delay:.45s;}
+  @keyframes bounce{0%,100%{transform:scaleY(.35);}50%{transform:scaleY(1);}}
+  @media (prefers-reduced-motion:reduce){.eq i{animation:none;}}
+
+  /* ============ PLAYER ============ */
+  .player{
+    position:relative;overflow:hidden;
+    border:1px solid var(--line);background:var(--ground-2);
+    display:grid;grid-template-columns:260px 1fr;gap:0;
+  }
+  .player::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(242,84,61,.09),transparent 65%);
+    transition:opacity .4s var(--ease);
+  }
+  .player:hover::before{opacity:1;}
+
+  .cover-box{position:relative;background:#0A0C18;border-right:1px solid var(--line);}
+  #cover{display:block;width:100%;height:100%;aspect-ratio:1;transition:transform .5s var(--ease);}
+  .cover-box .badge{
+    position:absolute;left:14px;top:14px;z-index:2;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+    letter-spacing:.2em;text-transform:uppercase;color:#0E1020;background:var(--red);padding:5px 9px;
+  }
+
+  .pmain{padding:26px 28px 24px;display:flex;flex-direction:column;gap:18px;min-width:0;}
+  .pmain-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;}
+  .ptag{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  .preq{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--muted);}
+  .ptitle{
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-weight:500;
+    font-size:clamp(22px,3.2vw,34px);line-height:1.05;letter-spacing:-.03em;
+    margin:0;transition:opacity .35s var(--ease);
+  }
+  .partist{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);}
+  .partist b{color:var(--blue);font-weight:500;}
+
+  #viz{display:block;width:100%;height:88px;background:transparent;}
+
+  .ptime{display:flex;align-items:center;gap:14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .ptrack{position:relative;flex:1;height:3px;background:var(--line);overflow:hidden;}
+  .ptrack i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);}
+
+  .pctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .pbtn{
+    width:52px;height:52px;flex:none;border:1px solid var(--red);background:var(--red);color:#0E1020;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+    transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);
+  }
+  .pbtn:hover{background:var(--red-hot);transform:scale(1.06);box-shadow:0 10px 26px -12px rgba(242,84,61,.8);}
+  .pbtn:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+  .pbtn.sec{width:42px;height:42px;background:transparent;border-color:var(--line);color:var(--text);box-shadow:none;}
+  .pbtn.sec:hover{border-color:var(--red);color:var(--red);background:rgba(242,84,61,.07);}
+  .pbtn svg{width:16px;height:16px;fill:currentColor;}
+  .pbtn.main svg{width:19px;height:19px;}
+
+  .vol{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .vol span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+
+  input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;margin:0;height:20px;}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line);}
+  input[type=range]::-moz-range-track{height:3px;background:var(--line);}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;background:var(--red);border:0;margin-top:-5.5px;transition:transform .2s var(--ease);}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--red);border:0;border-radius:0;}
+  input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.3);}
+  input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:4px;}
+  .vol input[type=range]{width:96px;}
+
+  .queue{border-top:1px solid var(--line);grid-column:1 / -1;}
+  .qhead{
+    padding:14px 28px 12px;font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .qrow{
+    width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line-soft);
+    color:var(--muted);cursor:pointer;padding:13px 28px;
+    display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:baseline;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;
+    transition:background .28s var(--ease),color .28s var(--ease),padding-left .28s var(--ease);
+  }
+  .qrow:last-child{border-bottom:0;}
+  .qrow .qd{color:var(--red-dim);}
+  .qrow .qt{color:var(--text);font-family:"Literata",Georgia,serif;font-size:15px;}
+  .qrow:hover,.qrow:focus-visible{background:rgba(255,255,255,.035);padding-left:36px;outline:none;}
+  .qrow:hover .qd,.qrow:focus-visible .qd{color:var(--red);}
+  .qrow.on{background:rgba(242,84,61,.09);}
+  .qrow.on .qd{color:var(--red);}
+
+  .phint{
+    padding:14px 28px 18px;font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:11px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line-soft);
+  }
+
+  /* ============ counter ============ */
+  .counter{background:var(--ground-2);border:1px solid var(--line);padding:32px 32px 28px;display:flex;flex-direction:column;gap:18px;}
+  .counter-top{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .counter-num{
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-weight:700;
+    font-size:clamp(56px,11vw,104px);line-height:.9;letter-spacing:-.045em;
+    font-variant-numeric:tabular-nums;color:var(--text);
+  }
+  .counter-num small{font-size:.3em;font-weight:300;color:var(--muted);letter-spacing:-.01em;}
+  .bar{position:relative;height:14px;border:1px solid var(--line);overflow:hidden;}
+  .bar-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);transition:width 1.7s var(--ease);}
+  .bar-fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.15) 0 6px,transparent 6px 12px);}
+  .counter-cap{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;}
+
+  /* ============ steps ============ */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  .step{
+    position:relative;overflow:hidden;background:var(--ground-2);
+    padding:28px 24px 32px;display:flex;flex-direction:column;gap:12px;
+    transition:background .35s var(--ease),transform .35s var(--ease);
+  }
+  .step::before{
+    content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+    background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(242,84,61,.13),transparent 70%);
+    transition:opacity .4s var(--ease);
+  }
+  .step:hover::before{opacity:1;}
+  .step:hover{background:var(--surface);}
+  .step .n{
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-size:34px;font-weight:300;
+    color:var(--red-dim);line-height:1;transition:color .35s var(--ease),transform .35s var(--ease);
+  }
+  .step:hover .n{color:var(--red);transform:translateY(-3px);}
+  .step p{font-size:15.5px;line-height:1.5;color:var(--muted);position:relative;}
+  .step h3{position:relative;}
+
+  /* ============ split ============ */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .col{display:flex;flex-direction:column;gap:18px;}
+
+  /* ============ builder ============ */
+  .builder{background:var(--ground-2);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:16px;transition:border-color .35s var(--ease);}
+  .builder:hover{border-color:#3B4162;}
+  .builder label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+  .builder input[type=text]{
+    width:100%;background:var(--ground);border:1px solid var(--line);color:var(--text);
+    font-family:"Literata",Georgia,serif;font-size:16px;padding:13px 14px;transition:border-color .25s var(--ease);
+  }
+  .builder input[type=text]:focus{outline:none;border-color:var(--red);}
+  .msg{
+    background:var(--ground);border:1px solid var(--line-soft);padding:16px 18px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.6;
+    color:var(--text);word-break:break-word;
+  }
+  .msg .cmd{color:var(--red);}
+  .copy{
+    align-self:flex-start;background:transparent;border:1px solid var(--line);color:var(--text);
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;padding:11px 18px;cursor:pointer;
+    transition:border-color .25s var(--ease),color .25s var(--ease),background .25s var(--ease);
+  }
+  .copy:hover{border-color:var(--red);color:var(--red);background:rgba(242,84,61,.07);}
+  .copy:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+
+  ol.how{list-style:none;margin:0;padding:0;counter-reset:h;display:flex;flex-direction:column;gap:18px;}
+  ol.how li{position:relative;padding-left:44px;min-height:28px;font-size:16px;line-height:1.55;color:var(--muted);}
+  ol.how li::before{
+    counter-increment:h;content:counter(h);position:absolute;left:0;top:1px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--red);
+    border:1px solid var(--red-dim);width:26px;height:26px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.how li b{color:var(--text);font-weight:600;}
+  ol.how li .cmd-inline{color:var(--red);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;}
+
+  /* ============ schedule ============ */
+  .sked{display:flex;flex-direction:column;}
+  .row{
+    display:grid;grid-template-columns:200px 1fr;gap:0 28px;
+    border-top:1px solid var(--line-soft);padding:22px 0 22px 0;align-items:baseline;
+    transition:background .32s var(--ease),padding-left .32s var(--ease);
+  }
+  .row:last-child{border-bottom:1px solid var(--line-soft);}
+  .row:hover{background:rgba(255,255,255,.028);padding-left:18px;}
+  .row .when{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.1em;color:var(--red);text-transform:uppercase;}
+  .row .what{display:flex;flex-direction:column;gap:6px;}
+  .row .what p{font-size:15.5px;color:var(--muted);}
+
+  /* ============ month grid ============ */
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:6px;}
+  .cell{
+    aspect-ratio:1/1.35;border:1px solid var(--line);background:transparent;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--muted);
+    transition:border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+  }
+  .cell.track{border-color:var(--red-dim);color:#C9705F;}
+  .cell:hover,.cell:focus-visible{transform:translateY(-4px);border-color:var(--red);color:var(--red);outline:none;background:rgba(242,84,61,.08);}
+  .cell.sel{background:var(--red);border-color:var(--red);color:#0E1020;transform:translateY(-4px);}
+  .cell-note{min-height:58px;border-left:2px solid var(--red);padding:6px 0 6px 18px;display:flex;flex-direction:column;gap:5px;}
+  .cell-note .t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);}
+  .cell-note p{font-size:16px;color:var(--text);}
+
+  /* ============ calculator ============ */
+  .calc{background:var(--ground-2);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:22px;}
+  .slider{display:flex;flex-direction:column;gap:10px;}
+  .slider-top{display:flex;justify-content:space-between;align-items:baseline;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+  .slider-top b{font-family:"Unbounded","Trebuchet MS",sans-serif;font-size:22px;font-weight:500;color:var(--text);letter-spacing:-.02em;}
+  .slider input[type=range]{width:100%;}
+
+  .perks{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);}
+  .perk{
+    background:var(--ground-2);padding:13px 16px;display:flex;justify-content:space-between;gap:16px;
+    align-items:baseline;font-size:15.5px;color:var(--muted);
+    transition:background .35s var(--ease),color .35s var(--ease),padding-left .3s var(--ease);
+  }
+  .perk:hover{padding-left:22px;}
+  .perk .req{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;}
+  .perk.on{background:var(--surface);color:var(--text);}
+  .perk.on .req{color:var(--red);}
+  .perk .mark{color:var(--red);opacity:0;transition:opacity .35s var(--ease);font-family:"JetBrains Mono",monospace;}
+  .perk.on .mark{opacity:1;}
+
+  /* ============ finale ============ */
+  .finale{
+    position:relative;overflow:hidden;border:1px solid var(--red-dim);padding:44px 40px;
+    background:linear-gradient(160deg,rgba(242,84,61,.1),transparent 62%);
+    display:flex;flex-direction:column;gap:20px;
+  }
+  .finale::before{
+    content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+    background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(242,84,61,.12),transparent 70%);
+    transition:opacity .45s var(--ease);
+  }
+  .finale:hover::before{opacity:1;}
+  .finale > *{position:relative;}
+  .finale-logo{opacity:.18;margin-bottom:4px;}
+  .finale ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;max-width:var(--measure);}
+  .finale li{position:relative;padding-left:26px;font-size:16.5px;line-height:1.55;color:var(--muted);}
+  .finale li::before{content:"—";color:var(--red);position:absolute;left:0;top:0;}
+  .finale li b{color:var(--text);font-weight:600;}
+
+  /* ============ faq ============ */
+  details{border-top:1px solid var(--line-soft);}
+  details:last-of-type{border-bottom:1px solid var(--line-soft);}
+  summary{
+    list-style:none;cursor:pointer;padding:21px 0;
+    font-family:"Unbounded","Trebuchet MS",sans-serif;font-size:16.5px;font-weight:400;
+    display:flex;justify-content:space-between;gap:20px;align-items:center;
+    transition:color .25s var(--ease),padding-left .3s var(--ease);
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary:hover{color:var(--red);padding-left:12px;}
+  summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+  summary::after{content:"+";color:var(--red);font-family:"JetBrains Mono",monospace;font-size:18px;flex:none;transition:transform .35s var(--ease);}
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{padding:0 0 22px;color:var(--muted);font-size:16px;}
+
+  /* ============ end ============ */
+  .end{padding:110px 0 96px;display:flex;flex-direction:column;gap:26px;align-items:flex-start;}
+  .end h2{font-size:clamp(30px,6vw,64px);letter-spacing:-.035em;}
+
+  footer{
+    border-top:1px solid var(--line-soft);padding:26px 0 70px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  footer .brand{color:var(--muted);}
+  footer .logo-sm{height:16px;}
+  footer .fmeta{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+
+  @media (max-width:880px){
+    .player{grid-template-columns:1fr;}
+    .cover-box{border-right:0;border-bottom:1px solid var(--line);max-width:320px;}
+    .split{grid-template-columns:1fr;gap:44px;}
+    .steps{grid-template-columns:1fr;}
+    .row{grid-template-columns:1fr;gap:8px;}
+    .finale{padding:32px 24px;}
+    .counter{padding:24px 22px;}
+    .pmain{padding:22px 20px;}
+    .qrow,.qhead,.phint{padding-left:20px;padding-right:20px;}
+    .qrow:hover{padding-left:26px;}
+    .mast{align-items:flex-start;}
+  }</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="l1b" viewBox="0 0 460.3 72.53" preserveAspectRatio="xMinYMid meet"><path fill-rule="nonzero" d="M 125.15 32.5 L 125.15 38.81 L 158.04 38.81 C 159.38 38.81 160.55 38.37 161.35 37.65 C 161.96 37.11 162.34 36.4 162.34 35.66 C 162.34 34.92 161.89 34.14 161.35 33.66 C 160.55 32.94 159.38 32.5 158.04 32.5 Z M 174.36 25.88 C 174.37 25.89 174.38 25.9 174.39 25.91 C 176.6 28.63 177.91 32.0 177.91 35.66 C 177.91 40.23 175.86 44.36 172.55 47.32 C 169.43 50.11 165.2 51.84 160.59 51.84 L 109.0 51.84 L 108.96 19.86 L 157.47 19.86 C 158.86 19.86 160.16 18.91 161.0 18.17 C 161.72 17.54 162.2 16.61 161.91 15.64 L 177.84 15.66 C 177.85 15.84 177.85 16.02 177.85 16.2 C 177.85 19.82 176.56 23.15 174.38 25.85 C 174.37 25.86 174.36 25.87 174.36 25.88"/><path fill-rule="nonzero" d="M 66.83 31.64 L 46.98 31.76 C 46.49 31.76 46.04 31.56 45.71 31.25 L 45.72 31.24 C 45.4 30.92 45.2 30.48 45.2 30.0 C 45.2 29.52 45.4 29.08 45.72 28.76 L 45.71 28.75 C 46.04 28.44 46.49 28.24 46.98 28.24 L 82.34 28.24 L 82.39 51.91 L 91.78 51.91 L 91.75 28.24 L 100.72 28.24 L 106.71 19.86 L 46.98 19.86 C 44.16 19.86 41.6 21.0 39.73 22.84 L 39.72 22.84 C 37.86 24.67 36.7 27.21 36.7 30.0 C 36.7 32.79 37.86 35.33 39.72 37.16 L 39.73 37.16 C 41.6 39.0 45.28 40.02 48.1 40.02 L 66.83 40.02 C 67.32 40.02 67.77 40.21 68.09 40.53 L 68.08 40.54 C 68.41 40.86 68.61 41.29 68.61 41.77 C 68.61 42.25 68.41 42.69 68.08 43.01 L 68.09 43.02 C 67.77 43.34 67.32 43.53 66.83 43.53 L 42.67 43.53 L 36.49 51.91 L 66.83 51.91 C 69.64 51.91 72.21 50.77 74.07 48.94 L 74.09 48.94 C 75.95 47.1 77.1 44.57 77.1 41.77 C 77.1 38.98 75.95 36.45 74.09 34.61 L 74.07 34.61 C 72.21 32.78 69.64 31.64 66.83 31.64"/><path fill-rule="nonzero" d="M 28.7 52.02 L 12.66 52.02 L 12.66 13.61 L 9.71 13.61 L 0.0 0.16 L 28.7 0.16 Z M 28.7 52.02"/><path fill-rule="evenodd" d="M 182.63 19.86 L 182.82 51.99 L 198.93 51.99 L 198.93 32.54 L 217.36 32.54 L 246.4 72.5 L 266.21 72.5 L 237.13 32.6 C 237.16 32.6 236.63 32.6 236.66 32.6 C 241.11 32.6 245.16 30.79 248.09 27.86 C 251.02 24.92 252.84 20.88 252.84 16.42 C 252.84 11.96 251.02 7.92 248.09 4.98 C 245.16 2.05 241.11 0.24 236.66 0.24 L 46.59 0.24 L 36.48 13.54 L 233.26 13.54 C 234.2 13.54 235.91 13.65 236.54 14.28 C 237.16 14.9 237.55 15.48 237.55 16.42 C 237.55 17.36 237.16 18.22 236.54 18.85 C 235.91 19.47 234.2 19.86 233.26 19.86 Z M 182.63 19.86"/><path fill-rule="evenodd" d="M 338.16 5.9 L 290.32 72.53 L 310.34 72.49 L 348.23 19.92 L 361.68 38.55 L 340.03 38.55 L 330.32 51.99 L 391.23 51.99 L 358.8 5.9 C 357.7 4.32 356.26 2.97 354.49 1.87 C 352.47 0.62 350.48 0.0 348.52 0.0 C 346.6 0.0 344.61 0.62 342.55 1.87 C 340.68 3.01 339.25 4.39 338.16 5.9"/><path fill-rule="evenodd" d="M 394.86 0.14 L 394.86 51.99 L 410.97 51.99 L 410.97 34.66 L 435.85 51.99 L 460.3 51.99 L 423.05 26.46 L 460.01 0.14 L 435.85 0.14 L 410.97 17.91 L 410.97 0.14 Z M 394.86 0.14"/><path fill-rule="evenodd" d="M 254.65 0.14 L 254.65 51.99 L 302.09 51.99 L 311.89 38.62 L 270.79 38.62 L 270.79 32.43 L 302.56 32.32 L 311.71 19.86 L 270.69 19.86 L 270.79 13.59 L 302.42 13.33 L 311.89 0.14 Z M 254.65 0.14"/></symbol></svg>
+
+<div id="loader">
+  <svg class="lg" role="img" aria-label="1st Break"><use href="#l1b" preserveAspectRatio="xMinYMid meet"/></svg>
+  <div class="load-bar"><i></i></div>
+  <div class="load-cap">Настройка частоты</div>
+</div>
+
+<div class="wrap">
+
+  <div class="mast">
+    <a class="brand" href="https://t.me/undecimber" target="_blank" rel="noopener">
+      <svg class="logo logo-sm" role="img" aria-label="1st Break"><use href="#l1b" preserveAspectRatio="xMinYMid meet"/></svg>
+      <span class="rword">Radio</span>
+    </a>
+    <span class="live"><span class="dot"></span>Эфир идёт</span>
+  </div>
+
+  <div class="strip">
+    <div class="strip-grid" id="strip"></div>
+    <div class="strip-meta">
+      <span>Тринадцатый месяц · 31 день</span>
+      <span>22 трека записаны · 9 дней открыты</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>Ундецимбер<span class="sm">Месяц новой музыки, которого нет в календаре</span></h1>
+    <p class="lede">Но он начнётся тогда, когда ты этого захочешь!</p>
+    <div class="btns">
+      <a class="btn" href="https://t.me/undecimber" target="_blank" rel="noopener">Войти в чат</a>
+      <button class="btn ghost" id="scrollPlay" type="button">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Включить радио
+      </button>
+      <div class="chatstat">
+        <span class="cs"><b id="csTotal">347</b><span>в чате</span></span>
+        <span class="cs on"><span class="cs-dot"></span><b id="csOnline">62</b><span>слушают сейчас</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PLAYER ============ -->
+  <section style="padding-top:56px;">
+    <div class="player" id="player">
+      <div class="cover-box">
+        <span class="badge" id="pday">День 03</span>
+        <canvas id="cover" width="600" height="600" aria-label="Обложка трека"></canvas>
+      </div>
+
+      <div class="pmain">
+        <div class="pmain-top">
+          <span class="ptag"><span class="dot"></span>Сейчас в эфире</span>
+          <span class="preq" id="preq">заказ от Ани</span>
+        </div>
+
+        <div>
+          <h2 class="ptitle" id="ptitle">Moscow Breakbeat</h2>
+          <div class="partist" id="partist">1st Break · 140 BPM</div>
+        </div>
+
+        <canvas id="viz" aria-hidden="true"></canvas>
+
+        <div class="ptime">
+          <span id="tcur">0:00</span>
+          <span class="ptrack"><i id="tfill"></i></span>
+          <span id="tdur">5:11</span>
+        </div>
+
+        <div class="pctrl">
+          <button class="pbtn main" id="play" type="button" aria-label="Слушать">
+            <svg viewBox="0 0 24 24"><path id="picon" d="M7 4l14 8-14 8z"/></svg>
+          </button>
+          <button class="pbtn sec" id="next" type="button" aria-label="Следующий трек">
+            <svg viewBox="0 0 24 24"><path d="M5 4l11 8-11 8z"/><path d="M18 4h3v16h-3z"/></svg>
+          </button>
+          <div class="vol">
+            <span>Громкость</span>
+            <input type="range" id="vol" min="0" max="100" value="70" aria-label="Громкость">
+          </div>
+        </div>
+      </div>
+
+      <div class="queue">
+        <div class="qhead">Далее в эфире</div>
+        <div id="qlist"></div>
+        <div class="phint" id="phint">
+          Звук синтезируется прямо в браузере — так выглядит и звучит эфир, пока станция собирается. Обложки рисуются под каждый трек.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ counter ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow">Как захотеть</span>
+      <h2>Когда нас станет тысяча</h2>
+      <p class="muted">Включай радио, зови друзей в эфир и в закрытый чат. Как только нас станет тысяча — Ундецимбер начинается, и тридцать один день подряд открывается новая музыка.</p>
+    </div>
+    <div class="counter">
+      <div class="counter-top"><span>Нас в чате</span><span>Обновляется вживую</span></div>
+      <div class="counter-num" id="count" data-target="347">0 <small>/ 1000</small></div>
+      <div class="bar"><div class="bar-fill" id="fill" data-w="34.7"></div></div>
+      <div class="counter-cap" id="left">осталось 653 человека</div>
+    </div>
+  </section>
+
+  <!-- ============ steps ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow cold">Что делать</span>
+      <h2>Три действия, и все простые</h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <h3>Слушать</h3>
+        <p>Радио играет круглосуточно и открывается по одной ссылке. Включи фоном и занимайся своими делами.</p>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <h3>Звать</h3>
+        <p>Каждый друг в чате приближает старт месяца. За приведённых друзей копятся плюшки на вечеринке Ундецимбер.</p>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <h3>Писать в эфир</h3>
+        <p>Передай привет или попроси поставить трек. Одно сообщение в чат — и тебя услышат все, кто сейчас слушает.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ request ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow">Заказ музыки</span>
+      <h2>Как поставить свой трек в эфир</h2>
+    </div>
+    <div class="split">
+      <div class="col">
+        <ol class="how">
+          <li><b>Заходи в чат</b> по кнопке наверху. Вход свободный и бесплатный.</li>
+          <li><b>Напиши заказ</b> одной строкой: команда, дальше артист и название.</li>
+          <li><b>Жди.</b> Трек встаёт в очередь, бот пришлёт сообщение за минуту до того, как он пойдёт в эфир.</li>
+          <li><b>Привет в эфир</b> работает так же: напиши <span class="cmd-inline">/привет</span> и текст или отправь голосовое. Оно прозвучит между треками.</li>
+        </ol>
+      </div>
+      <div class="col">
+        <div class="builder">
+          <label for="tr">Что поставить</label>
+          <input type="text" id="tr" value="1st Break — Breakbeat Raznos" autocomplete="off">
+          <label>Сообщение для чата</label>
+          <div class="msg" id="msg"><span class="cmd">/заказ</span> 1st Break — Breakbeat Raznos</div>
+          <button class="copy" id="copy" type="button">Скопировать</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ schedule ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow">Расписание</span>
+      <h2>Когда включать</h2>
+      <p class="muted">Время московское. Между всеми пунктами радио продолжает играть и принимать заказы.</p>
+    </div>
+    <div class="sked">
+      <div class="row">
+        <span class="when">Каждый день · 20:00</span>
+        <div class="what"><h3>Новый трек месяца</h3><p>Во время Ундецимбера каждый вечер в эфире открывается один новый трек. Повторы в 00:00 и 04:00, чтобы поймать его успели все.</p></div>
+      </div>
+      <div class="row">
+        <span class="when">Пятница · 22:00</span>
+        <div class="what"><h3>Секретный гость</h3><p>Играет приглашённый диджей. Заранее известно только время: имя называется в конце сета, и до последней минуты его угадывает весь чат.</p></div>
+      </div>
+      <div class="row">
+        <span class="when">Суббота через одну · 21:00</span>
+        <div class="what"><h3>Стрим из студии</h3><p>Сет с видео: живые руки на пульте и ответы на вопросы прямо из чата.</p></div>
+      </div>
+      <div class="row">
+        <span class="when">Круглосуточно</span>
+        <div class="what"><h3>Эфир и заказы</h3><p>Брейкс и электроника без пауз. Ночью с полуночи до пяти играет то, что заказывают в чате.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ month ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow">Месяц</span>
+      <h2>31 день новой музыки, которые закончатся вечеринкой</h2>
+      <p class="muted">Двадцать два дня — новые треки, по одному в сутки. Последние девять открывают лайнап вечеринки Ундецимбер и её адрес. Нажми на любой день.</p>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+    <div class="cell-note" id="note" style="margin-top:26px;">
+      <span class="t">День 01</span>
+      <p>Новый трек месяца. Откроется в эфире в 20:00 и останется в ротации до конца Ундецимбера.</p>
+    </div>
+  </section>
+
+  <!-- ============ perks ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow">Плюшки</span>
+      <h2>Собирай ачивки, получай мерч и отрывайся на вечеринке!</h2>
+      <p class="muted">Подвигай ползунки и посмотри, что откроется лично тебе. Забирается на входе и у бара.</p>
+    </div>
+    <div class="split">
+      <div class="col">
+        <div class="calc">
+          <div class="slider">
+            <div class="slider-top"><span>Дней слушал</span><b id="vd">14</b></div>
+            <input type="range" id="sd" min="0" max="31" value="14" aria-label="Дней слушал">
+          </div>
+          <div class="slider">
+            <div class="slider-top"><span>Друзей привёл</span><b id="vf">5</b></div>
+            <input type="range" id="sf" min="0" max="12" value="5" aria-label="Друзей привёл">
+          </div>
+          <div class="slider">
+            <div class="slider-top"><span>Поделился эфиром</span><b id="vs">да</b></div>
+            <input type="range" id="ss" min="0" max="1" value="1" aria-label="Поделился эфиром">
+          </div>
+        </div>
+      </div>
+      <div class="col"><div class="perks" id="perks"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ finale ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow">Финал</span>
+      <h2>Вечеринка Ундецимбер: вся музыка месяца вживую</h2>
+    </div>
+    <div class="finale" id="finale">
+      <svg class="logo logo-lg finale-logo" aria-hidden="true"><use href="#l1b" preserveAspectRatio="xMinYMid meet"/></svg>
+      <p>В последнюю ночь Ундецимбера все треки месяца играют подряд в одном зале. Адрес и время открываются в последние девять дней, по одному кусочку в сутки.</p>
+      <ul>
+        <li><b>Секретный лайнап.</b> Гостей собираем весь срок работы радио, имена раскрываются по одному в конце месяца.</li>
+        <li><b>Стрим для всех.</b> Вечер идёт прямым эфиром на станции, поэтому месяц заканчивается одновременно у всех.</li>
+        <li><b>Стена лиц.</b> Кто остался снаружи, подключается по ссылке, и лица идут на экраны прямо в зале во время сета.</li>
+        <li><b>Три двери в зал.</b> Кто слушал, кто звал друзей и кто молчал весь месяц: для тихих слушателей есть отдельная квота.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ faq ============ -->
+  <section class="rv">
+    <div class="sec-head">
+      <span class="eyebrow cold">Вопросы</span>
+      <h2>Коротко</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Когда начнётся Ундецимбер</summary>
+        <p>Ровно тогда, когда в чате станет тысяча человек. Счётчик наверху показывает, сколько осталось.</p>
+      </details>
+      <details>
+        <summary>Сколько это стоит</summary>
+        <p>Нисколько. Радио, чат и весь месяц открыты бесплатно, плюшки на вечеринке Ундецимбер тоже достаются за участие.</p>
+      </details>
+      <details>
+        <summary>А если я просто слушаю и ничего не пишу</summary>
+        <p>Этого достаточно. Для тех, кто прошёл весь месяц молча, на вечеринке Ундецимбер отведена отдельная квота мест — приглашение придёт само.</p>
+      </details>
+      <details>
+        <summary>Что нужно, чтобы попасть на вечеринку Ундецимбер</summary>
+        <p>Слушай дни месяца, зови друзей или просто будь с нами всё это время. Приглашения рассылаются в последнюю ночь месяца, часть мест разыгрывается в прямом эфире.</p>
+      </details>
+      <details>
+        <summary>Что такое ундецимбер вообще</summary>
+        <p>Тринадцатый месяц. Он существует в системах, которые считают время: пустое поле без дней и без названия ни на одном языке. Мы заполняем его музыкой.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="end rv">
+    <svg class="logo logo-lg" role="img" aria-label="1st Break"><use href="#l1b" preserveAspectRatio="xMinYMid meet"/></svg>
+    <h2>Слушай радио, зови друзей,<br>запусти Ундецимбер!</h2>
+    <div class="btns">
+      <a class="btn" href="https://t.me/undecimber" target="_blank" rel="noopener">Войти в чат</a>
+      <button class="btn ghost" id="scrollPlay2" type="button">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Включить радио
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <a class="brand" href="https://t.me/undecimber" target="_blank" rel="noopener">
+      <svg class="logo logo-sm" role="img" aria-label="1st Break"><use href="#l1b" preserveAspectRatio="xMinYMid meet"/></svg>
+    </a>
+    <span class="fmeta">Ундецимбер · эфир идёт</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= loader ================= */
+function hideLoader(){
+  var l = document.getElementById('loader');
+  if(l) l.classList.add('gone');
+}
+if(document.readyState === 'complete'){ setTimeout(hideLoader, 420); }
+else { window.addEventListener('load', function(){ setTimeout(hideLoader, 420); }); }
+setTimeout(hideLoader, 2600);
+
+/* ================= strip ================= */
+var strip = document.getElementById('strip');
+for(var i=1;i<=31;i++){
+  var s = document.createElement('div');
+  s.className = 'sc ' + (i<=22 ? 'full' : 'open');
+  s.setAttribute('aria-hidden','true');
+  s.style.animationDelay = reduce ? '0ms' : (620 + i*26) + 'ms';
+  strip.appendChild(s);
+}
+
+/* ================= reveal ================= */
+var rv = document.querySelectorAll('.rv');
+if('IntersectionObserver' in window && !reduce){
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -12% 0px'});
+  rv.forEach(function(el){ io.observe(el); });
+} else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+/* ================= pointer glow ================= */
+function glow(el){
+  el.addEventListener('pointermove', function(e){
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+}
+document.querySelectorAll('.step, .finale, .player').forEach(glow);
+
+/* ================= playlist ================= */
+var TRACKS = [
+  {d:3,  t:'Moscow Breakbeat',  len:311, bpm:140, root:55.00, req:'заказ от Ани',    seed:31},
+  {d:7,  t:'Breakbeat Raznos',  len:284, bpm:146, root:61.74, req:'заказ от Гоши',   seed:77},
+  {d:14, t:'Lost Contact',      len:251, bpm:132, root:49.00, req:'без заказа',      seed:14},
+  {d:9,  t:'We Get Funky',      len:302, bpm:138, root:58.27, req:'× Kyla',          seed:92},
+  {d:1,  t:'Glitch',            len:232, bpm:150, root:65.41, req:'заказ от Лизы',   seed:5},
+  {d:15, t:'Invisible Planet',  len:363, bpm:128, root:43.65, req:'× Davip',         seed:48},
+  {d:2,  t:'Это Москва',        len:268, bpm:142, root:51.91, req:'заказ от Тимура', seed:63},
+  {d:21, t:'Ветер свободы',     len:279, bpm:136, root:46.25, req:'без заказа',      seed:23}
+];
+var cur = 0, elapsed = 0, playing = false, lastTs = 0;
+
+/* ================= cover art ================= */
+var cov = document.getElementById('cover'), cx = cov.getContext('2d');
+function rng(seed){ var x = seed*9301+49297; return function(){ x = (x*9301+49297) % 233280; return x/233280; }; }
+
+function drawCover(tr, pulse){
+  var W = 600, r = rng(tr.seed), i;
+  cx.fillStyle = '#0A0C18'; cx.fillRect(0,0,W,W);
+
+  /* seeded bar field */
+  for(i=0;i<26;i++){
+    var bw = 14 + r()*90, bh = 6 + r()*16;
+    var bx = r()*(W-bw), by = 40 + r()*(W-120);
+    var pick = r();
+    cx.globalAlpha = .16 + r()*.5;
+    cx.fillStyle = pick > .72 ? '#F2543D' : (pick > .48 ? '#7E9DD1' : '#2C3149');
+    cx.fillRect(bx, by, bw, bh);
+  }
+  cx.globalAlpha = 1;
+
+  /* diagonal band */
+  cx.save();
+  cx.translate(W/2, W/2); cx.rotate(-0.44 + r()*0.28); cx.translate(-W/2,-W/2);
+  cx.fillStyle = 'rgba(242,84,61,' + (0.5 + pulse*0.35) + ')';
+  cx.fillRect(-60, 300 + r()*90, W+120, 30 + pulse*16);
+  cx.restore();
+
+  /* concentric arcs */
+  cx.strokeStyle = 'rgba(239,235,227,.22)'; cx.lineWidth = 2;
+  for(i=1;i<=5;i++){
+    cx.beginPath();
+    cx.arc(W*0.78, W*0.24, 40*i + pulse*10, 0, Math.PI*2);
+    cx.stroke();
+  }
+
+  /* day number */
+  cx.fillStyle = '#EFEBE3';
+  cx.font = '700 ' + (188 + pulse*8) + 'px Unbounded, Trebuchet MS, sans-serif';
+  cx.textBaseline = 'alphabetic';
+  cx.fillText(tr.d < 10 ? '0'+tr.d : ''+tr.d, 34, W - 118);
+
+  /* footer strip: 31 cells */
+  var cw = (W - 68) / 31;
+  for(i=0;i<31;i++){
+    cx.fillStyle = i < 22 ? '#F2543D' : 'rgba(140,51,37,.55)';
+    cx.fillRect(34 + i*cw, W - 78, cw - 3, 26);
+  }
+
+  cx.fillStyle = '#8C93AC';
+  cx.font = '500 20px JetBrains Mono, monospace';
+  cx.fillText('1ST BREAK · UNDECIMBER', 34, W - 26);
+}
+
+/* ================= audio ================= */
+var ac = null, master = null, ana = null, freq = null, noiseBuf = null;
+var nextNote = 0, step16 = 0, timer = null, kickHit = 0;
+
+var KICK  = [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,1,0,0];
+var SNARE = [0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,1];
+var HAT   = [1,0,1,1, 0,1,1,0, 1,0,1,1, 0,1,1,0];
+var BASS  = [1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,0,0];
+var DEG   = [0,0,0,3, 0,0,5,0, 0,7,0,0, 3,0,0,0];
+
+function mkNoise(){
+  var n = ac.sampleRate * 1.2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for(var i=0;i<n;i++) d[i] = Math.random()*2 - 1;
+  return b;
+}
+
+function initAudio(){
+  if(ac) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC){ return; }
+  ac = new AC();
+  master = ac.createGain();
+  master.gain.value = (+document.getElementById('vol').value)/100 * 0.55;
+  ana = ac.createAnalyser();
+  ana.fftSize = 512; ana.smoothingTimeConstant = 0.78;
+  freq = new Uint8Array(ana.frequencyBinCount);
+  master.connect(ana); ana.connect(ac.destination);
+  noiseBuf = mkNoise();
+}
+
+function kick(t){
+  var o = ac.createOscillator(), g = ac.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(132, t);
+  o.frequency.exponentialRampToValueAtTime(44, t+0.13);
+  g.gain.setValueAtTime(0.95, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+0.26);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+0.3);
+}
+function snare(t){
+  var n = ac.createBufferSource(); n.buffer = noiseBuf;
+  var bp = ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1750; bp.Q.value=0.8;
+  var g = ac.createGain();
+  g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.17);
+  n.connect(bp); bp.connect(g); g.connect(master); n.start(t); n.stop(t+0.2);
+  var o = ac.createOscillator(), og = ac.createGain();
+  o.type='triangle'; o.frequency.setValueAtTime(196, t);
+  og.gain.setValueAtTime(0.22, t); og.gain.exponentialRampToValueAtTime(0.001, t+0.08);
+  o.connect(og); og.connect(master); o.start(t); o.stop(t+0.1);
+}
+function hat(t, open){
+  var n = ac.createBufferSource(); n.buffer = noiseBuf;
+  var hp = ac.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7600;
+  var g = ac.createGain(); var dur = open ? 0.13 : 0.035;
+  g.gain.setValueAtTime(open ? 0.14 : 0.2, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  n.connect(hp); hp.connect(g); g.connect(master); n.start(t); n.stop(t+dur+0.02);
+}
+function bass(t, f, dur){
+  var o = ac.createOscillator(), o2 = ac.createOscillator();
+  var lp = ac.createBiquadFilter(), g = ac.createGain();
+  o.type='sawtooth'; o2.type='square';
+  o.frequency.value = f; o2.frequency.value = f/2;
+  lp.type='lowpass'; lp.Q.value = 7;
+  lp.frequency.setValueAtTime(180, t);
+  lp.frequency.exponentialRampToValueAtTime(950, t+0.06);
+  lp.frequency.exponentialRampToValueAtTime(160, t+dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.34, t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master);
+  o.start(t); o2.start(t); o.stop(t+dur+0.02); o2.stop(t+dur+0.02);
+}
+function stab(t, f){
+  var g = ac.createGain(), lp = ac.createBiquadFilter();
+  lp.type='lowpass'; lp.frequency.setValueAtTime(2600, t);
+  lp.frequency.exponentialRampToValueAtTime(700, t+0.3);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.09, t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.001, t+0.34);
+  [0,3.5,-3.5].forEach(function(det){
+    var o = ac.createOscillator(); o.type='sawtooth';
+    o.frequency.value = f*4; o.detune.value = det*3;
+    o.connect(lp); o.start(t); o.stop(t+0.36);
+  });
+  lp.connect(g); g.connect(master);
+}
+
+var SCALE = [1, 1.122, 1.189, 1.335, 1.498, 1.682, 1.782];
+function schedule(){
+  var tr = TRACKS[cur];
+  var spb = 60 / tr.bpm, s16 = spb / 4;
+  while(nextNote < ac.currentTime + 0.14){
+    var t = nextNote, k = step16 % 16;
+    if(KICK[k])  { kick(t); kickHit = 1; }
+    if(SNARE[k]) snare(t);
+    if(HAT[k])   hat(t, k===6 || k===14);
+    if(BASS[k])  bass(t, tr.root * SCALE[DEG[k] % 7], s16*2.1);
+    if(k===12 && (step16/16|0) % 2 === 1) stab(t, tr.root);
+    nextNote += s16; step16++;
+  }
+}
+
+/* ================= visualizer ================= */
+var viz = document.getElementById('viz'), vx = viz.getContext('2d');
+function sizeViz(){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  var w = viz.clientWidth, h = 88;
+  viz.width = w*dpr; viz.height = h*dpr;
+  vx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', sizeViz);
+
+var idle = 0;
+function drawViz(){
+  var w = viz.clientWidth, h = 88;
+  vx.clearRect(0,0,w,h);
+  var bars = 64, bw = w/bars, i, v;
+  idle += 0.045;
+  if(ana && playing) ana.getByteFrequencyData(freq);
+
+  for(i=0;i<bars;i++){
+    var wave = (Math.sin(idle + i*0.28)*0.5 + 0.5) * (0.55 + 0.45*Math.sin(idle*0.5 + i*0.11));
+    if(ana && playing){
+      var idx = Math.floor(Math.pow(i/bars, 1.55) * (freq.length*0.7));
+      v = Math.max(freq[idx]/255, wave*0.28);
+    } else {
+      v = wave*0.16;
+    }
+    var bh = Math.max(1.5, v*h*0.96);
+    var g = vx.createLinearGradient(0, h-bh, 0, h);
+    g.addColorStop(0, playing ? '#FF6A50' : '#3B4162');
+    g.addColorStop(1, playing ? 'rgba(242,84,61,.22)' : 'rgba(59,65,98,.18)');
+    vx.fillStyle = g;
+    vx.fillRect(i*bw, h-bh, bw-1.6, bh);
+  }
+  vx.fillStyle = 'rgba(239,235,227,.1)';
+  vx.fillRect(0, h-1, w, 1);
+  requestAnimationFrame(drawViz);
+}
+
+/* ================= ui ================= */
+var elTitle = document.getElementById('ptitle'), elArtist = document.getElementById('partist'),
+    elDay = document.getElementById('pday'), elReq = document.getElementById('preq'),
+    elCur = document.getElementById('tcur'), elDur = document.getElementById('tdur'),
+    elFill = document.getElementById('tfill'), elPlay = document.getElementById('play'),
+    elIcon = document.getElementById('picon'), qlist = document.getElementById('qlist');
+
+var ICON_PLAY = 'M7 4l14 8-14 8z';
+var ICON_PAUSE = 'M6 4h5v16H6zM13 4h5v16h-5z';
+
+function mmss(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
+
+function renderQueue(){
+  qlist.innerHTML = '';
+  for(var j=1;j<=4;j++){
+    (function(n){
+      var tr = TRACKS[n];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'qrow' + (n===cur ? ' on' : '');
+      b.innerHTML = '<span class="qd">' + (tr.d<10?'0'+tr.d:tr.d) + '</span>' +
+                    '<span class="qt">' + tr.t + '</span>' +
+                    '<span>' + mmss(tr.len) + '</span>';
+      b.addEventListener('click', function(){ setTrack(n); });
+      qlist.appendChild(b);
+    })((cur + j) % TRACKS.length);
+  }
+}
+
+function setTrack(n, keepPos){
+  cur = (n + TRACKS.length) % TRACKS.length;
+  var tr = TRACKS[cur];
+  elTitle.style.opacity = 0;
+  setTimeout(function(){
+    elTitle.textContent = tr.t;
+    elTitle.style.opacity = 1;
+  }, reduce ? 0 : 180);
+  elArtist.innerHTML = '1st Break' + (tr.req.indexOf('×')===0 ? ' <b>' + tr.req + '</b>' : '') + ' · ' + tr.bpm + ' BPM';
+  elDay.textContent = 'День ' + (tr.d<10?'0'+tr.d:tr.d);
+  elReq.textContent = tr.req.indexOf('×')===0 ? 'совместный трек' : tr.req;
+  elDur.textContent = mmss(tr.len);
+  if(!keepPos) elapsed = Math.random() * tr.len * 0.55;
+  step16 = 0;
+  if(ac) nextNote = ac.currentTime + 0.05;
+  drawCover(tr, 0);
+  renderQueue();
+}
+
+function tick(ts){
+  if(playing){
+    if(!lastTs) lastTs = ts;
+    var dt = (ts - lastTs)/1000; lastTs = ts;
+    elapsed += dt;
+    if(elapsed >= TRACKS[cur].len){ setTrack(cur+1, true); elapsed = 0; }
+  } else { lastTs = 0; }
+  var tr = TRACKS[cur];
+  elCur.textContent = mmss(elapsed);
+  elFill.style.width = Math.min(100, elapsed/tr.len*100) + '%';
+
+  if(kickHit > 0.01){
+    kickHit *= 0.86;
+    drawCover(tr, kickHit);
+    cov.style.transform = 'scale(' + (1 + kickHit*0.012) + ')';
+  }
+  requestAnimationFrame(tick);
+}
+
+function start(){
+  initAudio();
+  if(!ac){ playing = true; elIcon.setAttribute('d', ICON_PAUSE); return; }
+  if(ac.state === 'suspended') ac.resume();
+  playing = true;
+  elIcon.setAttribute('d', ICON_PAUSE);
+  elPlay.setAttribute('aria-label','Пауза');
+  nextNote = ac.currentTime + 0.06; step16 = 0;
+  if(timer) clearInterval(timer);
+  timer = setInterval(schedule, 25);
+}
+function stop(){
+  playing = false;
+  elIcon.setAttribute('d', ICON_PLAY);
+  elPlay.setAttribute('aria-label','Слушать');
+  if(timer){ clearInterval(timer); timer = null; }
+  cov.style.transform = 'none';
+}
+
+elPlay.addEventListener('click', function(){ playing ? stop() : start(); });
+document.getElementById('next').addEventListener('click', function(){
+  setTrack(cur+1); if(playing){ stop(); start(); }
+});
+document.getElementById('vol').addEventListener('input', function(){
+  if(master) master.gain.value = (+this.value)/100 * 0.55;
+});
+
+function jumpToPlayer(){
+  document.getElementById('player').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  if(!playing) setTimeout(start, reduce ? 0 : 520);
+}
+document.getElementById('scrollPlay').addEventListener('click', jumpToPlayer);
+document.getElementById('scrollPlay2').addEventListener('click', jumpToPlayer);
+
+sizeViz();
+setTrack(0);
+requestAnimationFrame(drawViz);
+requestAnimationFrame(tick);
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ drawCover(TRACKS[cur], 0); });
+}
+
+/* ================= chat stats ================= */
+(function(){
+  var onl = document.getElementById('csOnline');
+  if(!onl || reduce) return;
+  var base = 62;
+  setInterval(function(){
+    base += Math.round((Math.random()-0.45)*4);
+    base = Math.max(38, Math.min(96, base));
+    onl.textContent = base;
+  }, 4200);
+})();
+
+/* ================= counter ================= */
+var cEl = document.getElementById('count'), fillEl = document.getElementById('fill'),
+    leftEl = document.getElementById('left'), target = +cEl.getAttribute('data-target'), started = false;
+
+function runCounter(){
+  if(started) return; started = true;
+  fillEl.style.width = fillEl.getAttribute('data-w') + '%';
+  if(reduce){ cEl.innerHTML = target + ' <small>/ 1000</small>'; return; }
+  var t0 = null;
+  function step(ts){
+    if(!t0) t0 = ts;
+    var p = Math.min((ts-t0)/1700, 1), e = 1 - Math.pow(1-p, 3), v = Math.round(target*e);
+    cEl.innerHTML = v + ' <small>/ 1000</small>';
+    leftEl.textContent = 'осталось ' + (1000-v) + ' человек';
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if('IntersectionObserver' in window){
+  var io2 = new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(e.isIntersecting){ runCounter(); io2.disconnect(); } });
+  },{threshold:.4});
+  io2.observe(cEl);
+} else runCounter();
+
+/* ================= request builder ================= */
+var tr = document.getElementById('tr'), msg = document.getElementById('msg'), copy = document.getElementById('copy');
+function reqText(){ return '/заказ ' + (tr.value.trim() || 'артист — название'); }
+function render(){
+  msg.innerHTML = '<span class="cmd">/заказ</span> ' +
+    (tr.value.trim() || 'артист — название').replace(/[<>&]/g, function(c){
+      return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];
+    });
+}
+tr.addEventListener('input', render); render();
+copy.addEventListener('click', function(){
+  function done(){ copy.textContent='Скопировано'; setTimeout(function(){copy.textContent='Скопировать';},1800); }
+  function fb(){
+    var ta = document.createElement('textarea');
+    ta.value = reqText(); ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ copy.textContent='Выделите и скопируйте'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(reqText()).then(done, fb);
+  } else fb();
+});
+
+/* ================= month grid ================= */
+var mg = document.getElementById('mgrid'), note = document.getElementById('note');
+var REVEAL = {23:'Первый гость лайнапа',24:'Город',25:'Второй гость',26:'Число',27:'Третий гость',28:'Район',29:'Час начала',30:'Хедлайнер'};
+function say(n){
+  note.querySelector('.t').textContent = 'День ' + (n<10?'0'+n:n);
+  var p = note.querySelector('p');
+  if(n<=22) p.textContent = 'Новый трек месяца. Откроется в эфире в 20:00 и останется в ротации до конца Ундецимбера.';
+  else if(n===31) p.textContent = 'Адрес вечеринки Ундецимбер и итоги месяца в цифрах. Последний день месяца.';
+  else p.textContent = 'Открывается: ' + REVEAL[n] + '. Плюс музыка, которой нет в альбоме.';
+}
+for(var dd=1; dd<=31; dd++){
+  (function(n){
+    var b = document.createElement('button');
+    b.type='button'; b.className='cell' + (n<=22 ? ' track' : '');
+    b.textContent = n<10?'0'+n:n; b.setAttribute('aria-label','День '+n);
+    b.addEventListener('click', function(){
+      var pv = mg.querySelector('.cell.sel'); if(pv) pv.classList.remove('sel');
+      b.classList.add('sel'); say(n);
+    });
+    mg.appendChild(b);
+  })(dd);
+}
+mg.querySelector('.cell').classList.add('sel');
+
+/* ================= perks ================= */
+var LIST = [
+  {t:'Стикерпак',                   r:'5 дней',    f:function(d,fr,sh){return d>=5;}},
+  {t:'Напиток в баре',              r:'шер эфира', f:function(d,fr,sh){return sh>=1;}},
+  {t:'Фирменный коктейль',          r:'1 друг',    f:function(d,fr,sh){return fr>=1;}},
+  {t:'Шот на входе',                r:'10 дней',   f:function(d,fr,sh){return d>=10;}},
+  {t:'Мерч',                        r:'3 друга',   f:function(d,fr,sh){return fr>=3;}},
+  {t:'Проход без очереди',          r:'20 дней',   f:function(d,fr,sh){return d>=20;}},
+  {t:'Фото с артистами',            r:'5 друзей',  f:function(d,fr,sh){return fr>=5;}},
+  {t:'Вип-зона',                    r:'31 день',   f:function(d,fr,sh){return d>=31;}},
+  {t:'Вип-зона и шоты с артистами', r:'10 друзей', f:function(d,fr,sh){return fr>=10;}}
+];
+var box = document.getElementById('perks');
+LIST.forEach(function(p){
+  var row = document.createElement('div');
+  row.className = 'perk';
+  row.innerHTML = '<span><span class="mark">✓</span> ' + p.t + '</span><span class="req">' + p.r + '</span>';
+  box.appendChild(row);
+});
+var sd=document.getElementById('sd'), sf=document.getElementById('sf'), ss=document.getElementById('ss'),
+    vd=document.getElementById('vd'), vf=document.getElementById('vf'), vs=document.getElementById('vs');
+function calc(){
+  var d=+sd.value, fr=+sf.value, sh=+ss.value;
+  vd.textContent=d; vf.textContent=fr; vs.textContent = sh ? 'да' : 'нет';
+  for(var i=0;i<LIST.length;i++) box.children[i].classList.toggle('on', LIST[i].f(d,fr,sh));
+}
+[sd,sf,ss].forEach(function(el){ el.addEventListener('input', calc); });
+calc();
+})();
+</script>
+</body>
+</html>
